@@ -104,8 +104,11 @@ function ziskejKategorii(idKosti) {
 const container = document.getElementById('model-viewport');
 const scene = new THREE.Scene();
 
+const VYCHOZI_POZICE_KAMERY = new THREE.Vector3(0, 0, 220);
+const VYCHOZI_CIL_KAMERY = new THREE.Vector3(0, 0, 0);
+
 const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
-camera.position.set(0, 0, 220);
+camera.position.copy(VYCHOZI_POZICE_KAMERY);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setSize(container.clientWidth, container.clientHeight);
@@ -114,6 +117,7 @@ container.appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
+controls.target.copy(VYCHOZI_CIL_KAMERY);
 
 scene.add(new THREE.AmbientLight(0xffffff, 0.7));
 const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
@@ -216,6 +220,19 @@ tlacitkaFiltru.forEach((btn) => {
 
         aplikujFiltry();
     });
+});
+
+// Tlačítko pro restart pohledu
+const tlacitkoReset = document.getElementById('reset-view-btn');
+
+tlacitkoReset.addEventListener('click', () => {
+    if (aktivniFiltry.size > 0) {
+        aplikujFiltry();
+    } else {
+        camera.position.copy(VYCHOZI_POZICE_KAMERY);
+        controls.target.copy(VYCHOZI_CIL_KAMERY);
+        controls.update();
+    }
 });
 
 // 6. ROZLIŠENÍ KOSTI PŘI KLIKNUTÍ (Raycaster)

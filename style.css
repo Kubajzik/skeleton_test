@@ -90,6 +90,25 @@ body {
     border-color: var(--accent);
 }
 
+.btn-reset {
+    margin-left: auto;
+    font-family: inherit;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-reset:hover {
+    border-color: var(--accent);
+    background-color: rgba(59, 130, 246, 0.08);
+}
+
 /* Dva rámečky na úvodní stránce */
 .info-grid {
     display: grid;
@@ -247,7 +266,7 @@ body {
 
 .panel-content p {
     color: var(--text-muted);
-    margin-bottom: 1.5rem;
+    margin-bottom: 0;
 }
 
 .detail-item {
@@ -255,6 +274,7 @@ body {
     border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 1.25rem;
+    margin-bottom: 1.5rem;
 }
 
 .detail-item h3 {
