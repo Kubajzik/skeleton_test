@@ -107,7 +107,7 @@ const scene = new THREE.Scene();
 const VYCHOZI_POZICE_KAMERY = new THREE.Vector3(0, 0, 220);
 const VYCHOZI_CIL_KAMERY = new THREE.Vector3(0, 0, 0);
 
-const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 3000);
 camera.position.copy(VYCHOZI_POZICE_KAMERY);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -117,6 +117,8 @@ container.appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
+controls.minDistance = 20;   // nejbližší možné přiblížení (např. na drobné kosti)
+controls.maxDistance = 500;  // nejvzdálenější možné oddálení
 controls.target.copy(VYCHOZI_CIL_KAMERY);
 
 scene.add(new THREE.AmbientLight(0xffffff, 0.7));
