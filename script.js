@@ -38,7 +38,7 @@ const skupinyCastiTela = {
     ],
     "Dolní končetina": [
         "FMA24474", "FMA24475", "FMA24477", "FMA24478", "FMA24480", "FMA24481",
-        "FMA24482", "FMA24483", "FMA24486", "FMA24487", "FMA24497", "FMA24498", "FMA24490", "FMA24500", "FMA24501",
+        "FMA24482", "FMA24483", "FMA24486", "FMA24487", "FMA24497", "FMA24498", "FMA24500", "FMA24501",
         "FMA24507", "FMA24508", "FMA24509", "FMA24510", "FMA24511", "FMA24512", "FMA24513", "FMA24514",
         "FMA24515", "FMA24516", "FMA24521", "FMA24522", "FMA24523", "FMA24524", "FMA24525", "FMA24526",
         "FMA24528", "FMA24529", "FMA230986", "FMA230988",
@@ -46,6 +46,190 @@ const skupinyCastiTela = {
         "FMA32642", "FMA32643", "FMA32644", "FMA32645", "FMA32646", "FMA32647", "FMA32650", "FMA32651",
         "FMA32652", "FMA32653", "FMA32654", "FMA32655", "FMA32656", "FMA32657", "FMA32658", "FMA32659",
         "FMA43253", "FMA43254", "FMA45097", "FMA45098"
+    ]
+};
+
+// 1b. PODČÁSTI JEDNOTLIVÝCH ČÁSTÍ TĚLA (SKUPINOVÉ OZNAČENÍ)
+const podcastiCastiTela = {
+    "Lebka": [
+        {
+            id: "lebka-mozkova",
+            tlacitko: "Mozková část",
+            nazev: "Mozková část lebky (Neurocranium)",
+            popis: "Tvoří pevné pouzdro chránící mozek. Patří sem kost čelní, týlní, klínová, čichová a párové kosti temenní a spánkové.",
+            kosti: ["FMA52734", "FMA52735", "FMA52736", "FMA52738", "FMA52739", "FMA52740", "FMA52788", "FMA52789"]
+        },
+        {
+            id: "lebka-oblicejova",
+            tlacitko: "Obličejová část",
+            nazev: "Obličejová část lebky (Splanchnocranium)",
+            popis: "Tvoří kostěný podklad obličeje, očnic, nosní a ústní dutiny. Zahrnuje mimo jiné horní a dolní čelist, lícní a nosní kosti.",
+            kosti: [
+                "FMA52748", "FMA52749", "FMA52892", "FMA52893", "FMA53645", "FMA53646",
+                "FMA53647", "FMA53648", "FMA53649", "FMA53650", "FMA53655", "FMA53656",
+                "FMA54737", "FMA54738", "FMA9710"
+            ]
+        }
+    ],
+    "Páteř": [
+        {
+            id: "pater-krcni",
+            tlacitko: "Krční páteř",
+            nazev: "Krční páteř (Vertebrae cervicales)",
+            popis: "Tvoří ji 7 krčních obratlů (C1–C7). Je nejpohyblivějším úsekem páteře, první dva obratle (nosič a čepovec) umožňují pohyb hlavy.",
+            kosti: ["FMA12519", "FMA12520", "FMA12521", "FMA12522", "FMA12523", "FMA12524", "FMA12525"]
+        },
+        {
+            id: "pater-hrudni",
+            tlacitko: "Hrudní páteř",
+            nazev: "Hrudní páteř (Vertebrae thoracicae)",
+            popis: "Tvoří ji 12 hrudních obratlů (Th1–Th12), ke kterým se kloubně připojují žebra.",
+            kosti: [
+                "FMA9165", "FMA9187", "FMA9209", "FMA9248", "FMA9922", "FMA9945",
+                "FMA9968", "FMA9991", "FMA10014", "FMA10037", "FMA10059", "FMA10081"
+            ]
+        },
+        {
+            id: "pater-bederni",
+            tlacitko: "Bederní páteř",
+            nazev: "Bederní páteř (Vertebrae lumbales)",
+            popis: "Tvoří ji 5 mohutných bederních obratlů (L1–L5), které nesou největší část hmotnosti trupu.",
+            kosti: ["FMA13072", "FMA13073", "FMA13074", "FMA13075", "FMA13076"]
+        },
+        {
+            id: "pater-krizova",
+            tlacitko: "Křížová kost",
+            nazev: "Kost křížová (Os sacrum)",
+            popis: "Vzniká srůstem pěti křížových obratlů a pevně spojuje páteř s pánevním pletencem.",
+            kosti: ["FMA16202"]
+        }
+    ],
+    "Hrudník": [
+        {
+            id: "hrudnik-sternum",
+            tlacitko: "Hrudní kost",
+            nazev: "Hrudní kost (Sternum)",
+            popis: "Plochá kost na přední straně hrudníku složená z rukojeti, těla a mečovitého výběžku.",
+            kosti: ["FMA7486", "FMA7487", "FMA7488"]
+        },
+        {
+            id: "hrudnik-prava-zebra",
+            tlacitko: "Pravá žebra (1.–7.)",
+            nazev: "Pravá žebra (Costae verae)",
+            popis: "Prvních 7 párů žeber, která se svými chrupavkami připojují přímo k hrudní kosti.",
+            kosti: [
+                "FMA7857", "FMA7987", "FMA7882", "FMA8012", "FMA7909", "FMA8039", "FMA7957",
+                "FMA8148", "FMA8066", "FMA8093", "FMA8175", "FMA8202", "FMA8229", "FMA8256"
+            ]
+        },
+        {
+            id: "hrudnik-neprava-zebra",
+            tlacitko: "Nepravá žebra (8.–10.)",
+            nazev: "Nepravá žebra (Costae spuriae)",
+            popis: "8. až 10. pár žeber, jejichž chrupavky se nepřipojují přímo k hrudní kosti, ale k chrupavce předchozího žebra.",
+            kosti: ["FMA8283", "FMA8310", "FMA8364", "FMA8391", "FMA8445", "FMA8472"]
+        },
+        {
+            id: "hrudnik-volna-zebra",
+            tlacitko: "Volná žebra (11.–12.)",
+            nazev: "Volná žebra (Costae fluctuantes)",
+            popis: "Poslední dva páry žeber (11. a 12.), která končí volně ve svalovině břišní stěny.",
+            kosti: ["FMA8531", "FMA8532", "FMA8533", "FMA8534"]
+        }
+    ],
+    "Horní končetina": [
+        {
+            id: "hk-pletenec",
+            tlacitko: "Pletenec",
+            nazev: "Pletenec horní končetiny (Cingulum membri superioris)",
+            popis: "Tvoří ho klíční kosti a lopatky. Připojuje volnou horní končetinu k trupu.",
+            kosti: ["FMA13322", "FMA13323", "FMA13395", "FMA13396"]
+        },
+        {
+            id: "hk-paze",
+            tlacitko: "Paže",
+            nazev: "Kosti paže (Humerus)",
+            popis: "Dlouhé kosti spojující ramenní a loketní kloub.",
+            kosti: ["FMA23130", "FMA23131"]
+        },
+        {
+            id: "hk-predlokti",
+            tlacitko: "Předloktí",
+            nazev: "Kosti předloktí (Radius a Ulna)",
+            popis: "Tvoří ho kost vřetenní (na palcové straně) a kost loketní (na malíkové straně).",
+            kosti: ["FMA23464", "FMA23465", "FMA23467", "FMA23468"]
+        },
+        {
+            id: "hk-ruka",
+            tlacitko: "Kostra ruky",
+            nazev: "Kostra ruky (Ossa manus)",
+            popis: "Zahrnuje kosti zápěstní (8 na každé ruce), záprstní (5) a články prstů (14).",
+            kosti: [
+                "FMA23725",
+                "FMA23938", "FMA23940", "FMA23942", "FMA23944", "FMA23951", "FMA23953", "FMA23955", "FMA23957", "FMA23959",
+                "FMA24435", "FMA24436", "FMA24437", "FMA24438", "FMA24439", "FMA24440", "FMA24441", "FMA24442",
+                "FMA24443", "FMA24444", "FMA24445", "FMA24446", "FMA24447", "FMA24448", "FMA24449", "FMA24450",
+                "FMA24451", "FMA24452", "FMA24453", "FMA24454", "FMA24455", "FMA24456", "FMA24457", "FMA24458",
+                "FMA24459", "FMA24460", "FMA24461", "FMA24462", "FMA24463", "FMA24464", "FMA24465", "FMA24466",
+                "FMA24467", "FMA24468", "FMA24469", "FMA24470", "FMA24471", "FMA24472", "FMA24473",
+                "FMA65470", "FMA66791", "FMA71908", "FMA71915", "FMA71916"
+            ]
+        }
+    ],
+    "Pánev": [
+        {
+            id: "panev-panevni",
+            tlacitko: "Pánevní kosti",
+            nazev: "Pánevní kosti (Ossa coxae)",
+            popis: "Párové kosti vzniklé srůstem kosti kyčelní, sedací a stydké. Tvoří boční a přední stěnu pánve.",
+            kosti: ["FMA16586", "FMA16587"]
+        },
+        {
+            id: "panev-krizova",
+            tlacitko: "Kost křížová",
+            nazev: "Kost křížová (Os sacrum)",
+            popis: "Uzavírá pánevní kruh zezadu a přenáší hmotnost horní poloviny těla na pánevní kosti.",
+            kosti: ["FMA16202"]
+        }
+    ],
+    "Dolní končetina": [
+        {
+            id: "dk-stehno",
+            tlacitko: "Stehno",
+            nazev: "Stehenní kosti (Femur)",
+            popis: "Nejdelší a nejsilnější kosti lidského těla, spojují kyčelní a kolenní kloub.",
+            kosti: ["FMA24474", "FMA24475"]
+        },
+        {
+            id: "dk-cesky",
+            tlacitko: "Čéšky (koleno)",
+            nazev: "Čéšky (Patella)",
+            popis: "Sezamské kosti vložené do šlachy čtyřhlavého stehenního svalu, chrání kolenní kloub zepředu.",
+            kosti: ["FMA24486", "FMA24487"]
+        },
+        {
+            id: "dk-berec",
+            tlacitko: "Bérec",
+            nazev: "Kosti bérce (Tibia a Fibula)",
+            popis: "Tvoří ho silnější nosná kost holenní na vnitřní straně a štíhlá kost lýtková na vnější straně.",
+            kosti: ["FMA24477", "FMA24478", "FMA24480", "FMA24481"]
+        },
+        {
+            id: "dk-noha",
+            tlacitko: "Kostra nohy",
+            nazev: "Kostra nohy (Ossa pedis)",
+            popis: "Tvoří klenbu nohy a skládá se z kostí zánártních (7 na každé noze), nártních (5) a článků prstů (14).",
+            kosti: [
+                "FMA24482", "FMA24483", "FMA24497", "FMA24498", "FMA24500", "FMA24501",
+                "FMA24507", "FMA24508", "FMA24509", "FMA24510", "FMA24511", "FMA24512", "FMA24513", "FMA24514",
+                "FMA24515", "FMA24516", "FMA24521", "FMA24522", "FMA24523", "FMA24524", "FMA24525", "FMA24526",
+                "FMA24528", "FMA24529", "FMA230986", "FMA230988",
+                "FMA32634", "FMA32635", "FMA32636", "FMA32637", "FMA32638", "FMA32639", "FMA32640", "FMA32641",
+                "FMA32642", "FMA32643", "FMA32644", "FMA32645", "FMA32646", "FMA32647", "FMA32650", "FMA32651",
+                "FMA32652", "FMA32653", "FMA32654", "FMA32655", "FMA32656", "FMA32657", "FMA32658", "FMA32659",
+                "FMA43253", "FMA43254", "FMA45097", "FMA45098"
+            ]
+        }
     ]
 };
 
@@ -93,13 +277,6 @@ const kostiData = {
     "FMA24481": { nazev: "Kost lýtková levá (Fibula)", popis: "Tenčí kost bérce na vnější straně." }
 };
 
-function ziskejKategorii(idKosti) {
-    for (const [kategorie, seznamId] of Object.entries(skupinyCastiTela)) {
-        if (seznamId.includes(idKosti)) return kategorie;
-    }
-    return "Ostatní";
-}
-
 // 3. ZÁKLADNÍ NASTAVENÍ 3D SCÉNY
 const container = document.getElementById('model-viewport');
 const scene = new THREE.Scene();
@@ -107,7 +284,7 @@ const scene = new THREE.Scene();
 const VYCHOZI_POZICE_KAMERY = new THREE.Vector3(0, 0, 220);
 const VYCHOZI_CIL_KAMERY = new THREE.Vector3(0, 0, 0);
 
-const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 3000);
+const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 1, 3000);
 camera.position.copy(VYCHOZI_POZICE_KAMERY);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -117,8 +294,8 @@ container.appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
-controls.minDistance = 20;   // nejbližší možné přiblížení (např. na drobné kosti)
-controls.maxDistance = 500;  // nejvzdálenější možné oddálení
+controls.minDistance = 15;
+controls.maxDistance = 500;
 controls.target.copy(VYCHOZI_CIL_KAMERY);
 
 scene.add(new THREE.AmbientLight(0xffffff, 0.7));
@@ -128,8 +305,163 @@ scene.add(dirLight);
 
 const VYCHOZI_BARVA = 0xe5e7eb;
 const VYBRANA_BARVA = 0x3b82f6;
-let vybranaKost = null;
+
+const aktivniFiltry = new Set();    // Zakliknuté hlavní části těla
+const aktivniPodcasti = new Map();  // Zakliknuté podčásti (id -> { kategorie, podcast })
+let pouzeVybranePodcasti = false;   // Stav ON/OFF přepínače
+let vybraneKosti = [];              // Aktuálně modře zvýrazněné meshe
 let nactenyModel = null;
+
+const elKategorie = document.getElementById('bone-category');
+const elNazev = document.getElementById('bone-title');
+const elPopis = document.getElementById('bone-desc');
+const elPodcastiSekce = document.getElementById('subpart-section');
+const elPodcastiKontejner = document.getElementById('subpart-container');
+const elPrepinacIzolace = document.getElementById('isolate-subparts-toggle');
+
+function ziskejKategorii(idKosti) {
+    for (const kategorie of aktivniFiltry) {
+        if ((skupinyCastiTela[kategorie] || []).includes(idKosti)) {
+            return kategorie;
+        }
+    }
+    for (const [kategorie, seznamId] of Object.entries(skupinyCastiTela)) {
+        if (seznamId.includes(idKosti)) return kategorie;
+    }
+    return "Ostatní";
+}
+
+function resetujDetailText() {
+    elKategorie.textContent = "Vyberte kost";
+    elNazev.textContent = "Žádná kost není vybrána";
+    elPopis.textContent = "Po kliknutí na model se zde zobrazí název a popis dané kosti.";
+}
+
+function zrusBarvuVyberu() {
+    vybraneKosti.forEach((kost) => {
+        kost.material.color.setHex(VYCHOZI_BARVA);
+    });
+    vybraneKosti = [];
+}
+
+function zrusVyber(resetovatText = true) {
+    zrusBarvuVyberu();
+    aktivniPodcasti.clear();
+
+    document.querySelectorAll('.subpart-btn.active').forEach((btn) => {
+        btn.classList.remove('active');
+    });
+
+    if (resetovatText) {
+        resetujDetailText();
+    }
+}
+
+function aktualizujZvyrazneniPodcasti() {
+    zrusBarvuVyberu();
+
+    if (aktivniPodcasti.size === 0) {
+        resetujDetailText();
+        return;
+    }
+
+    const povoleneId = new Set();
+    const kategorieVyberu = new Set();
+    const polozky = Array.from(aktivniPodcasti.values());
+
+    polozky.forEach(({ kategorie, podcast }) => {
+        kategorieVyberu.add(kategorie);
+        podcast.kosti.forEach((id) => povoleneId.add(id));
+    });
+
+    if (nactenyModel) {
+        nactenyModel.traverse((child) => {
+            if (child.isMesh && child.visible && povoleneId.has(child.name)) {
+                child.material.color.setHex(VYBRANA_BARVA);
+                vybraneKosti.push(child);
+            }
+        });
+    }
+
+    if (polozky.length === 1) {
+        const { kategorie, podcast } = polozky[0];
+        elKategorie.textContent = kategorie;
+        elNazev.textContent = podcast.nazev;
+        elPopis.textContent = podcast.popis;
+    } else {
+        elKategorie.textContent = Array.from(kategorieVyberu).join(', ');
+        elNazev.textContent = `Vybrané podčásti (${polozky.length})`;
+        elPopis.textContent = polozky.map(({ podcast }) => podcast.tlacitko).join(', ') + '.';
+    }
+}
+
+function prepniPodcast(kategorie, podcast) {
+    if (aktivniPodcasti.has(podcast.id)) {
+        aktivniPodcasti.delete(podcast.id);
+    } else {
+        aktivniPodcasti.set(podcast.id, { kategorie, podcast });
+    }
+
+    // Při zapnutém přepínači "Zobrazit pouze vybrané" upravíme viditelnost i pohled kamery
+    aplikujFiltry(pouzeVybranePodcasti);
+    aktualizujZvyrazneniPodcasti();
+}
+
+function vykresliPodcasti() {
+    elPodcastiKontejner.innerHTML = "";
+
+    if (aktivniFiltry.size === 0) {
+        elPodcastiSekce.classList.add('hidden');
+        return;
+    }
+
+    const zobrazitNadpisySkupin = aktivniFiltry.size > 1;
+    let pridanoNeco = false;
+
+    aktivniFiltry.forEach((kategorie) => {
+        const seznamPodcasti = podcastiCastiTela[kategorie];
+        if (!seznamPodcasti || seznamPodcasti.length === 0) return;
+
+        pridanoNeco = true;
+        const skupinaDiv = document.createElement('div');
+        skupinaDiv.className = 'subpart-group';
+
+        if (zobrazitNadpisySkupin) {
+            const nadpis = document.createElement('div');
+            nadpis.className = 'subpart-group-title';
+            nadpis.textContent = kategorie;
+            skupinaDiv.appendChild(nadpis);
+        }
+
+        const tlacitkaDiv = document.createElement('div');
+        tlacitkaDiv.className = 'subpart-buttons';
+
+        seznamPodcasti.forEach((podcast) => {
+            const btn = document.createElement('button');
+            btn.className = 'subpart-btn';
+            btn.textContent = podcast.tlacitko;
+
+            if (aktivniPodcasti.has(podcast.id)) {
+                btn.classList.add('active');
+            }
+
+            btn.addEventListener('click', () => {
+                prepniPodcast(kategorie, podcast);
+            });
+
+            tlacitkaDiv.appendChild(btn);
+        });
+
+        skupinaDiv.appendChild(tlacitkaDiv);
+        elPodcastiKontejner.appendChild(skupinaDiv);
+    });
+
+    if (pridanoNeco) {
+        elPodcastiSekce.classList.remove('hidden');
+    } else {
+        elPodcastiSekce.classList.add('hidden');
+    }
+}
 
 // 4. NAČTENÍ MODELU kostra.glb
 const loader = new GLTFLoader();
@@ -149,18 +481,32 @@ loader.load('kostra.glb', (gltf) => {
     scene.add(nactenyModel);
 });
 
-// 5. VÍCENÁSOBNÉ FILTROVÁNÍ ČÁSTÍ TĚLA A VYCENTROVÁNÍ KAMERY
-const aktivniFiltry = new Set(); // Uchovává všechny současně zakliknuté části těla
+// 5. VÍCENÁSOBNÉ FILTROVÁNÍ ČÁSTÍ TĚLA, IZOLACE PODČÁSTÍ A VYCENTROVÁNÍ KAMERY
+function aplikujFiltry(vycentrovatKameru = true) {
+    // Odebereme podčásti patřící ke kategoriím, které uživatel právě vypnul
+    let odebranaPodcast = false;
+    for (const [id, data] of aktivniPodcasti.entries()) {
+        if (!aktivniFiltry.has(data.kategorie)) {
+            aktivniPodcasti.delete(id);
+            odebranaPodcast = true;
+        }
+    }
 
-function aplikujFiltry() {
+    // Aktualizace tlačítek podčástí pro právě vybrané části těla
+    vykresliPodcasti();
+
     if (!nactenyModel) return;
 
     const box = new THREE.Box3();
     const zobrazitVse = aktivniFiltry.size === 0;
+    const izolovat = !zobrazitVse && pouzeVybranePodcasti && aktivniPodcasti.size > 0;
 
-    // Posbíráme ID všech kostí ze všech zakliknutých kategorií
     const povoleneKosti = new Set();
-    if (!zobrazitVse) {
+    if (izolovat) {
+        aktivniPodcasti.forEach(({ podcast }) => {
+            podcast.kosti.forEach((id) => povoleneKosti.add(id));
+        });
+    } else if (!zobrazitVse) {
         aktivniFiltry.forEach((kategorie) => {
             const seznam = skupinyCastiTela[kategorie] || [];
             seznam.forEach((id) => povoleneKosti.add(id));
@@ -177,8 +523,15 @@ function aplikujFiltry() {
         }
     });
 
+    if (odebranaPodcast) {
+        aktualizujZvyrazneniPodcasti();
+    } else if (vybraneKosti.length > 0 && vybraneKosti.every((k) => !k.visible)) {
+        zrusBarvuVyberu();
+        resetujDetailText();
+    }
+
     // Vycentrování a přiblížení kamery na všechny aktuálně viditelné části
-    if (!box.isEmpty()) {
+    if (vycentrovatKameru && !box.isEmpty()) {
         const stred = box.getCenter(new THREE.Vector3());
         const velikost = box.getSize(new THREE.Vector3());
         const maxRozmer = Math.max(velikost.x, velikost.y, velikost.z);
@@ -198,12 +551,10 @@ tlacitkaFiltru.forEach((btn) => {
         const kategorie = btn.getAttribute('data-filter');
 
         if (kategorie === "Vše") {
-            // Kliknutí na "Celá kostra" odznačí jednotlivé filtry a zobrazí vše
             aktivniFiltry.clear();
             tlacitkaFiltru.forEach((b) => b.classList.remove('active'));
             tlacitkoVse.classList.add('active');
         } else {
-            // Přepnutí (zapnutí/vypnutí) konkrétní části těla
             if (aktivniFiltry.has(kategorie)) {
                 aktivniFiltry.delete(kategorie);
                 btn.classList.remove('active');
@@ -212,7 +563,6 @@ tlacitkaFiltru.forEach((btn) => {
                 btn.classList.add('active');
             }
 
-            // Pokud není vybraná žádná část, automaticky zapneme "Celá kostra"
             if (aktivniFiltry.size === 0) {
                 tlacitkoVse.classList.add('active');
             } else {
@@ -220,8 +570,16 @@ tlacitkaFiltru.forEach((btn) => {
             }
         }
 
-        aplikujFiltry();
+        aplikujFiltry(true);
     });
+});
+
+// Přepínač ON/OFF pro zobrazení pouze vybraných podčástí
+elPrepinacIzolace.addEventListener('change', () => {
+    pouzeVybranePodcasti = elPrepinacIzolace.checked;
+    if (aktivniPodcasti.size > 0) {
+        aplikujFiltry(true);
+    }
 });
 
 // Tlačítko pro restart pohledu
@@ -229,7 +587,7 @@ const tlacitkoReset = document.getElementById('reset-view-btn');
 
 tlacitkoReset.addEventListener('click', () => {
     if (aktivniFiltry.size > 0) {
-        aplikujFiltry();
+        aplikujFiltry(true);
     } else {
         camera.position.copy(VYCHOZI_POZICE_KAMERY);
         controls.target.copy(VYCHOZI_CIL_KAMERY);
@@ -261,25 +619,28 @@ container.addEventListener('pointerup', (e) => {
     if (zasahy.length > 0) {
         const kliknutaKost = zasahy[0].object;
 
-        if (vybranaKost) {
-            vybranaKost.material.color.setHex(VYCHOZI_BARVA);
+        if (pouzeVybranePodcasti && aktivniPodcasti.size > 0) {
+            // Při izolovaných podčástech zachováme izolaci a zvýrazníme jen konkrétní kliknutou kost
+            zrusBarvuVyberu();
+        } else {
+            zrusVyber(false);
         }
 
-        vybranaKost = kliknutaKost;
-        vybranaKost.material.color.setHex(VYBRANA_BARVA);
+        vybraneKosti.push(kliknutaKost);
+        kliknutaKost.material.color.setHex(VYBRANA_BARVA);
 
         const idKosti = kliknutaKost.name;
         const info = kostiData[idKosti];
         const kategorie = ziskejKategorii(idKosti);
 
         if (info) {
-            document.getElementById('bone-category').textContent = kategorie;
-            document.getElementById('bone-title').textContent = info.nazev;
-            document.getElementById('bone-desc').textContent = info.popis;
+            elKategorie.textContent = kategorie;
+            elNazev.textContent = info.nazev;
+            elPopis.textContent = info.popis;
         } else {
-            document.getElementById('bone-category').textContent = kategorie + " (" + idKosti + ")";
-            document.getElementById('bone-title').textContent = "Nepopsaná kost (" + idKosti + ")";
-            document.getElementById('bone-desc').textContent =
+            elKategorie.textContent = kategorie + " (" + idKosti + ")";
+            elNazev.textContent = "Nepopsaná kost (" + idKosti + ")";
+            elPopis.textContent =
                 `Pro přidání popisku vlož do objektu kostiData v souboru script.js položku pod klíčem "${idKosti}".`;
         }
     }

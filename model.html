@@ -42,6 +42,20 @@
                 </div>
             </div>
 
+            <!-- Výběr konkrétních podčástí (zobrazí se po zapnutí filtru) -->
+            <div id="subpart-section" class="subpart-section hidden">
+                <h3>Označit podčást</h3>
+                <div id="subpart-container" class="subpart-container"></div>
+
+                <label class="toggle-row" for="isolate-subparts-toggle">
+                    <span class="toggle-label">Zobrazit pouze vybrané</span>
+                    <span class="toggle-switch">
+                        <input type="checkbox" id="isolate-subparts-toggle">
+                        <span class="toggle-slider"></span>
+                    </span>
+                </label>
+            </div>
+
             <div class="panel-header">
                 <h2>Detail vybrané části</h2>
                 <span id="bone-category" class="badge">Vyberte kost</span>

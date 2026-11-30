@@ -23,6 +23,10 @@ body {
     line-height: 1.6;
 }
 
+.hidden {
+    display: none;
+}
+
 /* --- ÚVODNÍ STRÁNKA --- */
 .main-header {
     display: flex;
@@ -192,15 +196,17 @@ body {
     gap: 1.5rem;
 }
 
-/* --- SEKCE FILTRU ČÁSTÍ TĚLA --- */
-.filter-section {
+/* --- SEKCE FILTRU A PODČÁSTÍ --- */
+.filter-section,
+.subpart-section {
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: 10px;
     padding: 1.25rem;
 }
 
-.filter-section h3 {
+.filter-section h3,
+.subpart-section h3 {
     font-size: 0.85rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -246,6 +252,125 @@ body {
     color: #ffffff;
     font-weight: 600;
     box-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
+}
+
+/* Podčásti aktivních kategorií */
+.subpart-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.subpart-group-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.45rem;
+}
+
+.subpart-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+}
+
+.subpart-btn {
+    appearance: none;
+    font-family: inherit;
+    background-color: var(--bg-panel);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.subpart-btn:hover {
+    color: var(--text-main);
+    border-color: var(--accent);
+    background-color: rgba(59, 130, 246, 0.08);
+}
+
+.subpart-btn.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
+}
+
+/* ON/OFF přepínač pro zobrazení pouze vybraných podčástí */
+.toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-color);
+    cursor: pointer;
+    user-select: none;
+}
+
+.toggle-label {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    inset: 0;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.toggle-slider::before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: 3px;
+    top: 3px;
+    background-color: var(--text-muted);
+    border-radius: 50%;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+    transform: translateX(18px);
+    background-color: #ffffff;
+}
+
+.toggle-switch input:focus-visible + .toggle-slider {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 /* Detail vybrané kosti */
