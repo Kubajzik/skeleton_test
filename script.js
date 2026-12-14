@@ -109,7 +109,7 @@ const podcastiCastiTela = {
             id: "hrudnik-sternum",
             tlacitko: "Hrudní kost",
             nazev: "Hrudní kost (Sternum)",
-            popis: "Plochá kost na přední straně hrudníku složená z rukojeti, těla a mečovitého výběžku.",
+            popis: "Plochá kost na přední straně hrudníku hrudního koše. Připojují se k ní klíční kosti a žebra pravá.",
             kosti: ["FMA7486", "FMA7487", "FMA7488"]
         },
         {
@@ -126,14 +126,14 @@ const podcastiCastiTela = {
             id: "hrudnik-neprava-zebra",
             tlacitko: "Nepravá žebra (8.–10.)",
             nazev: "Nepravá žebra (Costae spuriae)",
-            popis: "8. až 10. pár žeber, jejichž chrupavky se nepřipojují přímo k hrudní kosti, ale k chrupavce předchozího žebra.",
+            popis: "8. až 10. pár žeber, jejichž chrupavky se nepřipojují přímo k hrudní kosti, ale k žebrům pravým a to chrupavkami.",
             kosti: ["FMA8283", "FMA8310", "FMA8364", "FMA8391", "FMA8445", "FMA8472"]
         },
         {
             id: "hrudnik-volna-zebra",
             tlacitko: "Volná žebra (11.–12.)",
             nazev: "Volná žebra (Costae fluctuantes)",
-            popis: "Poslední dva páry žeber (11. a 12.), která končí volně ve svalovině břišní stěny.",
+            popis: "Poslední dva páry žeber (11. a 12.), která se nepřipojují k hrudní kosti, ale končí volně ve svalovině břišní stěny.",
             kosti: ["FMA8531", "FMA8532", "FMA8533", "FMA8534"]
         }
     ],
@@ -239,7 +239,7 @@ const kostiData = {
     "FMA52734": { nazev: "Kost čelní (Os frontale)", popis: "Tvoří podklad čela a horní stěnu očnic." },
     "FMA52788": { nazev: "Kost temenní pravá (Os parietale)", popis: "Párová kost tvořící vrchol a boky mozkovny." },
     "FMA52789": { nazev: "Kost temenní levá (Os parietale)", popis: "Párová kost tvořící vrchol a boky mozkovny." },
-    "FMA52735": { nazev: "Kost týlní (Os occipitale)", popis: "Tvoří zadní a spodní část lebky, obsahuje velký týlní otvor." },
+    "FMA52735": { nazev: "Kost týlní (Os occipitale)", popis: "Je uložena vzadu v lebce. V této kosti je nápadný velký týlní otvor, kterým vstupuje mícha do mozku. Po stranách týlního otvoru jsou dva kloubní hrboly, které slouží pro psojení s prvním krčním obratlem - atlasem/nosičem." },
     "FMA52738": { nazev: "Kost spánková pravá (Os temporale)", popis: "Obsahuje sluchové a rovnovážné ústrojí." },
     "FMA52739": { nazev: "Kost spánková levá (Os temporale)", popis: "Obsahuje sluchové a rovnovážné ústrojí." },
     "FMA53649": { nazev: "Horní čelist pravá (Maxilla)", popis: "Párová kost tvořící střední část obličeje a horní zubní oblouk." },
@@ -247,9 +247,9 @@ const kostiData = {
     "FMA52748": { nazev: "Dolní čelist (Mandibula)", popis: "Jediná kloubně pohyblivá kost lebky." },
 
     // Trup a pánev
-    "FMA7486":  { nazev: "Rukojeť hrudní kosti (Manubrium sterni)", popis: "Horní část hrudní kosti, ke které se připojují klíční kosti." },
-    "FMA7487":  { nazev: "Tělo hrudní kosti (Corpus sterni)", popis: "Střední část hrudní kosti, na kterou se upínají žebra." },
-    "FMA7488":  { nazev: "Mečovitý výběžek (Processus xiphoideus)", popis: "Dolní výběžek hrudní kosti." },
+    "FMA7486":  { nazev: "Rukojeť hrudní kosti (Manubrium sterni)", popis: "Horní a rozšířená část hrudní kosti, ke které se připojují klíční kosti." },
+    "FMA7487":  { nazev: "Tělo hrudní kosti (Corpus sterni)", popis: "Střední a nejdelší část hrudní kosti, na kterou se upínají žebra." },
+    "FMA7488":  { nazev: "Mečovitý výběžek (Processus xiphoideus)", popis: "Krátký dolní konec hrudní kosti, obvykle ve tvaru hrotu." },
     "FMA16202": { nazev: "Kost křížová (Os sacrum)", popis: "Vzniká srůstem pěti křížových obratlů a tvoří zadní část pánve." },
     "FMA16586": { nazev: "Kost pánevní pravá (Os coxae)", popis: "Srostlá z kosti kyčelní, sedací a stydké." },
     "FMA16587": { nazev: "Kost pánevní levá (Os coxae)", popis: "Srostlá z kosti kyčelní, sedací a stydké." },
@@ -274,7 +274,11 @@ const kostiData = {
     "FMA24477": { nazev: "Kost holenní pravá (Tibia)", popis: "Hlavní nosná kost bérce na vnitřní straně." },
     "FMA24478": { nazev: "Kost holenní levá (Tibia)", popis: "Hlavní nosná kost bérce na vnitřní straně." },
     "FMA24480": { nazev: "Kost lýtková pravá (Fibula)", popis: "Tenčí kost bérce na vnější straně." },
-    "FMA24481": { nazev: "Kost lýtková levá (Fibula)", popis: "Tenčí kost bérce na vnější straně." }
+    "FMA24481": { nazev: "Kost lýtková levá (Fibula)", popis: "Tenčí kost bérce na vnější straně." },
+
+    // Páteř
+    "FMA12519": { nazev: "Nosič (atlas)", popis: "První krční obratel, který má odlišný tvar od ostatních obratlů. Nemá tělo, ale dva obratlové oblouky, mezi nimiž je velký obratlový otvor. Spojuje se s týlní kostí lebky." }, 
+    "FMA12520": { nazev: "Čepovec (axis)", popis: "Druhý krční obratel, který má odlišný tvar od ostatních obratlů, podobně jako nošič. Má krátké tělo, ze kterého vystupuje výběžek zvaný zub čepovce. Atlas se okolo tohot výběžku otáčí. Spojení kosti týlní, nosiče a čepovce umožňuje kývavé a otáčivé pohyby hlavy."}
 };
 
 // 3. ZÁKLADNÍ NASTAVENÍ 3D SCÉNY
