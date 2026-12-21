@@ -277,8 +277,8 @@ const kostiData = {
     "FMA24481": { nazev: "Kost lýtková levá (Fibula)", popis: "Tenčí kost bérce na vnější straně." },
 
     // Páteř
-    "FMA12519": { nazev: "Nosič (atlas)", popis: "První krční obratel, který má odlišný tvar od ostatních obratlů. Nemá tělo, ale dva obratlové oblouky, mezi nimiž je velký obratlový otvor. Spojuje se s týlní kostí lebky." }, 
-    "FMA12520": { nazev: "Čepovec (axis)", popis: "Druhý krční obratel, který má odlišný tvar od ostatních obratlů, podobně jako nošič. Má krátké tělo, ze kterého vystupuje výběžek zvaný zub čepovce. Atlas se okolo tohot výběžku otáčí. Spojení kosti týlní, nosiče a čepovce umožňuje kývavé a otáčivé pohyby hlavy."}
+    "FMA12519": { nazev: "Nosič (atlas)", popis: "První krční obratel, který má odlišný tvar od ostatních obratlů. Nemá tělo, ale dva obratlové oblouky, mezi nimiž je velký obratlový otvor. Spojuje se s týlní kostí lebky." },
+    "FMA12520": { nazev: "Čepovec (axis)", popis: "Druhý krční obratel, který má odlišný tvar od ostatních obratlů, podobně jako nošič. Má krátké tělo, ze kterého vystupuje výběžek zvaný zub čepovce. Atlas se okolo tohot výběžku otáčí. Spojení kosti týlní, nosiče a čepovce umožňuje kývavé a otáčivé pohyby hlavy." }
 };
 
 // 3. ZÁKLADNÍ NASTAVENÍ 3D SCÉNY
@@ -313,7 +313,7 @@ const VYBRANA_BARVA = 0x3b82f6;
 const aktivniFiltry = new Set();    // Zakliknuté hlavní části těla
 const aktivniPodcasti = new Map();  // Zakliknuté podčásti (id -> { kategorie, podcast })
 let pouzeVybranePodcasti = false;   // Stav ON/OFF přepínače
-let vybraneKosti = [];              // Aktuálně modře zvýrazněné meshe
+let vybraneKosti = [];              // Aktuálně vybrané meshe
 let izolovanaKost = null;           // Kost izolovaná dvojklikem
 let predchoziPohled = null;         // Uložený pohled kamery před izolací
 let posledniPrepnutiIzolace = 0;    // Pojistka proti dvojímu spuštění na dotyku
@@ -381,7 +381,7 @@ function zamerKameruNaObjekty(objekty) {
     }
 }
 
-function vyberJednotlivouKost(kliknutaKost, zameritKameru = true) {
+function vyberJednotlivouKost(kliknutaKost, zameritKameru = true, zvyraznitBarvou = true) {
     if (pouzeVybranePodcasti && aktivniPodcasti.size > 0) {
         // Při izolovaných podčástech zachováme izolaci a zvýrazníme jen konkrétní kliknutou kost
         zrusBarvuVyberu();
@@ -390,7 +390,9 @@ function vyberJednotlivouKost(kliknutaKost, zameritKameru = true) {
     }
 
     vybraneKosti.push(kliknutaKost);
-    kliknutaKost.material.color.setHex(VYBRANA_BARVA);
+    if (zvyraznitBarvou) {
+        kliknutaKost.material.color.setHex(VYBRANA_BARVA);
+    }
 
     const idKosti = kliknutaKost.name;
     const info = kostiData[idKosti];
@@ -434,13 +436,13 @@ function prepniIzolaciKosti(kost) {
 
     if (!kost) return;
 
-    // Uložíme aktuální pohled kamery a zobrazíme pouze vybranou kost
+    // Uložíme aktuální pohled kamery a zobrazíme pouze vybranou kost v původní barvě
     predchoziPohled = {
         pozice: camera.position.clone(),
         cil: controls.target.clone()
     };
     izolovanaKost = kost;
-    vyberJednotlivouKost(kost, false);
+    vyberJednotlivouKost(kost, false, false);
     aplikujFiltry(true);
 }
 
@@ -778,7 +780,7 @@ renderer.domElement.addEventListener('pointerup', (e) => {
     }
 
     if (kliknutaKost) {
-        vyberJednotlivouKost(kliknutaKost);
+        vyberJednotlivouKost(kliknutaKost, !izolovanaKost, !izolovanaKost);
     }
 });
 
