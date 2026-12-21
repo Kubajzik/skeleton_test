@@ -298,7 +298,7 @@ container.appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
-controls.minDistance = 15;
+controls.minDistance = 5;
 controls.maxDistance = 500;
 controls.target.copy(VYCHOZI_CIL_KAMERY);
 
@@ -314,7 +314,12 @@ const aktivniFiltry = new Set();    // Zakliknuté hlavní části těla
 const aktivniPodcasti = new Map();  // Zakliknuté podčásti (id -> { kategorie, podcast })
 let pouzeVybranePodcasti = false;   // Stav ON/OFF přepínače
 let vybraneKosti = [];              // Aktuálně modře zvýrazněné meshe
+let izolovanaKost = null;           // Kost izolovaná dvojklikem
+let predchoziPohled = null;         // Uložený pohled kamery před izolací
+let posledniPrepnutiIzolace = 0;    // Pojistka proti dvojímu spuštění na dotyku
 let nactenyModel = null;
+let vsechnyMeshe = [];
+let viditelneMeshe = [];
 
 const elKategorie = document.getElementById('bone-category');
 const elNazev = document.getElementById('bone-title');
@@ -361,6 +366,64 @@ function zrusVyber(resetovatText = true) {
     }
 }
 
+function vyberJednotlivouKost(kliknutaKost) {
+    if (pouzeVybranePodcasti && aktivniPodcasti.size > 0) {
+        // Při izolovaných podčástech zachováme izolaci a zvýrazníme jen konkrétní kliknutou kost
+        zrusBarvuVyberu();
+    } else {
+        zrusVyber(false);
+    }
+
+    vybraneKosti.push(kliknutaKost);
+    kliknutaKost.material.color.setHex(VYBRANA_BARVA);
+
+    const idKosti = kliknutaKost.name;
+    const info = kostiData[idKosti];
+    const kategorie = ziskejKategorii(idKosti);
+
+    if (info) {
+        elKategorie.textContent = kategorie;
+        elNazev.textContent = info.nazev;
+        elPopis.textContent = info.popis;
+    } else {
+        elKategorie.textContent = kategorie + " (" + idKosti + ")";
+        elNazev.textContent = "Nepopsaná kost (" + idKosti + ")";
+        elPopis.textContent =
+            `Pro přidání popisku vlož do objektu kostiData v souboru script.js položku pod klíčem "${idKosti}".`;
+    }
+}
+
+function prepniIzolaciKosti(kost) {
+    const nyni = performance.now();
+    if (nyni - posledniPrepnutiIzolace < 250) return;
+    posledniPrepnutiIzolace = nyni;
+
+    if (izolovanaKost) {
+        // Návrat ze zobrazení jedné kosti zpět na předchozí pohled
+        izolovanaKost = null;
+        aplikujFiltry(!predchoziPohled);
+
+        if (predchoziPohled) {
+            camera.position.copy(predchoziPohled.pozice);
+            controls.target.copy(predchoziPohled.cil);
+            controls.update();
+            predchoziPohled = null;
+        }
+        return;
+    }
+
+    if (!kost) return;
+
+    // Uložíme aktuální pohled kamery a zobrazíme pouze vybranou kost
+    predchoziPohled = {
+        pozice: camera.position.clone(),
+        cil: controls.target.clone()
+    };
+    izolovanaKost = kost;
+    vyberJednotlivouKost(kost);
+    aplikujFiltry(true);
+}
+
 function aktualizujZvyrazneniPodcasti() {
     zrusBarvuVyberu();
 
@@ -378,14 +441,12 @@ function aktualizujZvyrazneniPodcasti() {
         podcast.kosti.forEach((id) => povoleneId.add(id));
     });
 
-    if (nactenyModel) {
-        nactenyModel.traverse((child) => {
-            if (child.isMesh && child.visible && povoleneId.has(child.name)) {
-                child.material.color.setHex(VYBRANA_BARVA);
-                vybraneKosti.push(child);
-            }
-        });
-    }
+    viditelneMeshe.forEach((mesh) => {
+        if (povoleneId.has(mesh.name)) {
+            mesh.material.color.setHex(VYBRANA_BARVA);
+            vybraneKosti.push(mesh);
+        }
+    });
 
     if (polozky.length === 1) {
         const { kategorie, podcast } = polozky[0];
@@ -400,13 +461,15 @@ function aktualizujZvyrazneniPodcasti() {
 }
 
 function prepniPodcast(kategorie, podcast) {
+    izolovanaKost = null;
+    predchoziPohled = null;
+
     if (aktivniPodcasti.has(podcast.id)) {
         aktivniPodcasti.delete(podcast.id);
     } else {
         aktivniPodcasti.set(podcast.id, { kategorie, podcast });
     }
 
-    // Při zapnutém přepínači "Zobrazit pouze vybrané" upravíme viditelnost i pohled kamery
     aplikujFiltry(pouzeVybranePodcasti);
     aktualizujZvyrazneniPodcasti();
 }
@@ -471,6 +534,7 @@ function vykresliPodcasti() {
 const loader = new GLTFLoader();
 loader.load('kostra.glb', (gltf) => {
     nactenyModel = gltf.scene;
+    vsechnyMeshe = [];
 
     nactenyModel.traverse((child) => {
         if (child.isMesh) {
@@ -479,15 +543,16 @@ loader.load('kostra.glb', (gltf) => {
                 roughness: 0.55,
                 metalness: 0.05
             });
+            vsechnyMeshe.push(child);
         }
     });
 
     scene.add(nactenyModel);
+    aplikujFiltry(aktivniFiltry.size > 0);
 });
 
 // 5. VÍCENÁSOBNÉ FILTROVÁNÍ ČÁSTÍ TĚLA, IZOLACE PODČÁSTÍ A VYCENTROVÁNÍ KAMERY
 function aplikujFiltry(vycentrovatKameru = true) {
-    // Odebereme podčásti patřící ke kategoriím, které uživatel právě vypnul
     let odebranaPodcast = false;
     for (const [id, data] of aktivniPodcasti.entries()) {
         if (!aktivniFiltry.has(data.kategorie)) {
@@ -496,36 +561,45 @@ function aplikujFiltry(vycentrovatKameru = true) {
         }
     }
 
-    // Aktualizace tlačítek podčástí pro právě vybrané části těla
     vykresliPodcasti();
 
     if (!nactenyModel) return;
 
     const box = new THREE.Box3();
-    const zobrazitVse = aktivniFiltry.size === 0;
-    const izolovat = !zobrazitVse && pouzeVybranePodcasti && aktivniPodcasti.size > 0;
+    viditelneMeshe = [];
 
-    const povoleneKosti = new Set();
-    if (izolovat) {
-        aktivniPodcasti.forEach(({ podcast }) => {
-            podcast.kosti.forEach((id) => povoleneKosti.add(id));
+    if (izolovanaKost) {
+        vsechnyMeshe.forEach((mesh) => {
+            mesh.visible = (mesh === izolovanaKost);
+            if (mesh.visible) {
+                viditelneMeshe.push(mesh);
+                box.expandByObject(mesh);
+            }
         });
-    } else if (!zobrazitVse) {
-        aktivniFiltry.forEach((kategorie) => {
-            const seznam = skupinyCastiTela[kategorie] || [];
-            seznam.forEach((id) => povoleneKosti.add(id));
+    } else {
+        const zobrazitVse = aktivniFiltry.size === 0;
+        const izolovat = !zobrazitVse && pouzeVybranePodcasti && aktivniPodcasti.size > 0;
+
+        const povoleneKosti = new Set();
+        if (izolovat) {
+            aktivniPodcasti.forEach(({ podcast }) => {
+                podcast.kosti.forEach((id) => povoleneKosti.add(id));
+            });
+        } else if (!zobrazitVse) {
+            aktivniFiltry.forEach((kategorie) => {
+                const seznam = skupinyCastiTela[kategorie] || [];
+                seznam.forEach((id) => povoleneKosti.add(id));
+            });
+        }
+
+        vsechnyMeshe.forEach((mesh) => {
+            mesh.visible = zobrazitVse ? true : povoleneKosti.has(mesh.name);
+            if (mesh.visible) {
+                viditelneMeshe.push(mesh);
+                box.expandByObject(mesh);
+            }
         });
     }
-
-    nactenyModel.traverse((child) => {
-        if (child.isMesh) {
-            child.visible = zobrazitVse ? true : povoleneKosti.has(child.name);
-
-            if (child.visible) {
-                box.expandByObject(child);
-            }
-        }
-    });
 
     if (odebranaPodcast) {
         aktualizujZvyrazneniPodcasti();
@@ -534,14 +608,18 @@ function aplikujFiltry(vycentrovatKameru = true) {
         resetujDetailText();
     }
 
-    // Vycentrování a přiblížení kamery na všechny aktuálně viditelné části
     if (vycentrovatKameru && !box.isEmpty()) {
         const stred = box.getCenter(new THREE.Vector3());
         const velikost = box.getSize(new THREE.Vector3());
         const maxRozmer = Math.max(velikost.x, velikost.y, velikost.z);
 
         controls.target.copy(stred);
-        camera.position.set(stred.x, stred.y, stred.z + maxRozmer * 1.4 + 15);
+        if (izolovanaKost) {
+            const vzdalenost = Math.max(maxRozmer * 2.2, 10);
+            camera.position.set(stred.x, stred.y, stred.z + vzdalenost);
+        } else {
+            camera.position.set(stred.x, stred.y, stred.z + maxRozmer * 1.4 + 15);
+        }
         controls.update();
     }
 }
@@ -552,6 +630,9 @@ const tlacitkoVse = document.querySelector('.filter-btn[data-filter="Vše"]');
 
 tlacitkaFiltru.forEach((btn) => {
     btn.addEventListener('click', () => {
+        izolovanaKost = null;
+        predchoziPohled = null;
+
         const kategorie = btn.getAttribute('data-filter');
 
         if (kategorie === "Vše") {
@@ -580,6 +661,8 @@ tlacitkaFiltru.forEach((btn) => {
 
 // Přepínač ON/OFF pro zobrazení pouze vybraných podčástí
 elPrepinacIzolace.addEventListener('change', () => {
+    izolovanaKost = null;
+    predchoziPohled = null;
     pouzeVybranePodcasti = elPrepinacIzolace.checked;
     if (aktivniPodcasti.size > 0) {
         aplikujFiltry(true);
@@ -590,7 +673,7 @@ elPrepinacIzolace.addEventListener('change', () => {
 const tlacitkoReset = document.getElementById('reset-view-btn');
 
 tlacitkoReset.addEventListener('click', () => {
-    if (aktivniFiltry.size > 0) {
+    if (izolovanaKost || aktivniFiltry.size > 0) {
         aplikujFiltry(true);
     } else {
         camera.position.copy(VYCHOZI_POZICE_KAMERY);
@@ -599,54 +682,96 @@ tlacitkoReset.addEventListener('click', () => {
     }
 });
 
-// 6. ROZLIŠENÍ KOSTI PŘI KLIKNUTÍ (Raycaster)
+// 6. ROZLIŠENÍ KOSTI PŘI KLIKNUTÍ A IZOLACE PŘI DVOJKLIKU (Raycaster)
 const raycaster = new THREE.Raycaster();
 const mouse = new THREE.Vector2();
 let startX = 0;
 let startY = 0;
 
-container.addEventListener('pointerdown', (e) => {
+let posledniZasah = { kost: null, x: 0, y: 0, cas: 0 };
+let posledniDotykCas = 0;
+let posledniDotykX = 0;
+let posledniDotykY = 0;
+let posledniDotykKost = null;
+
+function najdiKostPodKurzorem(clientX, clientY) {
+    if (viditelneMeshe.length === 0) return null;
+
+    const rect = renderer.domElement.getBoundingClientRect();
+    mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+
+    raycaster.setFromCamera(mouse, camera);
+    const zasahy = raycaster.intersectObjects(viditelneMeshe, false);
+    return zasahy.length > 0 ? zasahy[0].object : null;
+}
+
+renderer.domElement.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     startX = e.clientX;
     startY = e.clientY;
 });
 
-container.addEventListener('pointerup', (e) => {
-    if (Math.hypot(e.clientX - startX, e.clientY - startY) > 5) return;
+renderer.domElement.addEventListener('pointerup', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (Math.hypot(e.clientX - startX, e.clientY - startY) > 6) {
+        posledniDotykCas = 0;
+        posledniDotykKost = null;
+        return;
+    }
 
-    const rect = renderer.domElement.getBoundingClientRect();
-    mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    const kliknutaKost = najdiKostPodKurzorem(e.clientX, e.clientY);
+    posledniZasah = {
+        kost: kliknutaKost,
+        x: e.clientX,
+        y: e.clientY,
+        cas: performance.now()
+    };
 
-    raycaster.setFromCamera(mouse, camera);
-    const zasahy = raycaster.intersectObjects(scene.children, true).filter((z) => z.object.visible);
+    // Dvojité klepnutí na dotykových displejích
+    if (e.pointerType === 'touch') {
+        const jeDvojklepnuti =
+            (e.timeStamp - posledniDotykCas) <= 450 &&
+            Math.hypot(e.clientX - posledniDotykX, e.clientY - posledniDotykY) <= 30;
 
-    if (zasahy.length > 0) {
-        const kliknutaKost = zasahy[0].object;
-
-        if (pouzeVybranePodcasti && aktivniPodcasti.size > 0) {
-            // Při izolovaných podčástech zachováme izolaci a zvýrazníme jen konkrétní kliknutou kost
-            zrusBarvuVyberu();
-        } else {
-            zrusVyber(false);
+        if (jeDvojklepnuti && (izolovanaKost || (kliknutaKost && kliknutaKost === posledniDotykKost))) {
+            posledniDotykCas = 0;
+            posledniDotykKost = null;
+            prepniIzolaciKosti(kliknutaKost);
+            return;
         }
 
-        vybraneKosti.push(kliknutaKost);
-        kliknutaKost.material.color.setHex(VYBRANA_BARVA);
+        posledniDotykCas = e.timeStamp;
+        posledniDotykX = e.clientX;
+        posledniDotykY = e.clientY;
+        posledniDotykKost = kliknutaKost;
+    }
 
-        const idKosti = kliknutaKost.name;
-        const info = kostiData[idKosti];
-        const kategorie = ziskejKategorii(idKosti);
+    if (kliknutaKost) {
+        vyberJednotlivouKost(kliknutaKost);
+    }
+});
 
-        if (info) {
-            elKategorie.textContent = kategorie;
-            elNazev.textContent = info.nazev;
-            elPopis.textContent = info.popis;
-        } else {
-            elKategorie.textContent = kategorie + " (" + idKosti + ")";
-            elNazev.textContent = "Nepopsaná kost (" + idKosti + ")";
-            elPopis.textContent =
-                `Pro přidání popisku vlož do objektu kostiData v souboru script.js položku pod klíčem "${idKosti}".`;
-        }
+// Nativní dvojklik myší / na touchpadu
+renderer.domElement.addEventListener('dblclick', (e) => {
+    e.preventDefault();
+
+    // Pokud už je kost izolovaná, stačí dvojkliknout kamkoli pro návrat zpět
+    if (izolovanaKost) {
+        prepniIzolaciKosti(null);
+        return;
+    }
+
+    const cerstvyZasah =
+        (performance.now() - posledniZasah.cas) < 200 &&
+        Math.hypot(e.clientX - posledniZasah.x, e.clientY - posledniZasah.y) <= 10;
+
+    const kliknutaKost = cerstvyZasah
+        ? posledniZasah.kost
+        : najdiKostPodKurzorem(e.clientX, e.clientY);
+
+    if (kliknutaKost) {
+        prepniIzolaciKosti(kliknutaKost);
     }
 });
 
