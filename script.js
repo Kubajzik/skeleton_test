@@ -1016,12 +1016,54 @@ renderer.domElement.addEventListener('dblclick', (e) => {
     }
 });
 
-// 7. PŘIZPŮSOBENÍ OKNA A VYKRESLOVACÍ SMYČKA
-window.addEventListener('resize', () => {
-    camera.aspect = container.clientWidth / container.clientHeight;
+// 7. OVLÁDÁNÍ MOBILNÍHO MENU, PŘIZPŮSOBENÍ OKNA A VYKRESLOVACÍ SMYČKA
+const elInfoPanel = document.getElementById('info-panel');
+const elToggleMenuBtn = document.getElementById('toggle-menu-btn');
+const elCloseMenuBtn = document.getElementById('close-menu-btn');
+const elMenuBackdrop = document.getElementById('menu-backdrop');
+
+function nastavMobilniMenu(otevrit) {
+    if (!elInfoPanel || !elToggleMenuBtn || !elMenuBackdrop) return;
+    elInfoPanel.classList.toggle('open', otevrit);
+    elMenuBackdrop.classList.toggle('open', otevrit);
+    elToggleMenuBtn.setAttribute('aria-expanded', String(otevrit));
+    elToggleMenuBtn.innerHTML = otevrit ? '&times; Skrýt' : '&#9776; Menu';
+}
+
+if (elToggleMenuBtn) {
+    elToggleMenuBtn.addEventListener('click', () => {
+        nastavMobilniMenu(!elInfoPanel.classList.contains('open'));
+    });
+}
+
+if (elCloseMenuBtn) {
+    elCloseMenuBtn.addEventListener('click', () => nastavMobilniMenu(false));
+}
+
+if (elMenuBackdrop) {
+    elMenuBackdrop.addEventListener('click', () => nastavMobilniMenu(false));
+}
+
+function aktualizujVelikostCanvasu() {
+    const sirka = container.clientWidth;
+    const vyska = container.clientHeight;
+    if (sirka === 0 || vyska === 0) return;
+
+    camera.aspect = sirka / vyska;
     camera.updateProjectionMatrix();
-    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setSize(sirka, vyska);
+}
+
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 850) {
+        nastavMobilniMenu(false);
+    }
+    aktualizujVelikostCanvasu();
 });
+
+if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(aktualizujVelikostCanvasu).observe(container);
+}
 
 function animate() {
     requestAnimationFrame(animate);

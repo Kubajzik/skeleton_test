@@ -140,6 +140,7 @@ body {
 /* --- STRÁNKA S 3D MODELEM --- */
 .viewer-body {
     height: 100vh;
+    height: 100dvh;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -467,21 +468,121 @@ body {
     color: var(--text-main);
 }
 
-/* Responzivita pro menší obrazovky */
+/* Akce v hlavičce a prvky viditelné jen na mobilu */
+.header-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.header-actions .btn-reset {
+    margin-left: 0;
+}
+
+.btn-menu-toggle {
+    display: none;
+    font-family: inherit;
+    background-color: var(--accent);
+    color: #ffffff;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-menu-toggle:hover {
+    background-color: var(--accent-hover);
+}
+
+.show-on-mobile,
+.mobile-panel-header,
+.menu-backdrop {
+    display: none;
+}
+
+/* Responzivita pro telefony a menší obrazovky */
 @media (max-width: 850px) {
-    .workspace {
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr 300px;
+    .hide-on-mobile,
+    .viewer-title {
+        display: none;
     }
+
+    .show-on-mobile {
+        display: inline;
+    }
+
+    .viewer-header {
+        padding: 0.65rem 0.75rem;
+        gap: 0.5rem;
+    }
+
+    .btn-back,
+    .btn-reset {
+        padding: 0.45rem 0.75rem;
+        font-size: 0.88rem;
+    }
+
+    .btn-menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+
+    .workspace {
+        display: block;
+        position: relative;
+    }
+
+    .menu-backdrop.open {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        background-color: rgba(0, 0, 0, 0.35);
+    }
+
     .info-panel {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 25;
+        max-height: 72%;
+        padding: 1rem 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+        gap: 1rem;
         border-left: none;
         border-top: 1px solid var(--border-color);
+        border-radius: 16px 16px 0 0;
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55);
+        transform: translateY(100%);
+        visibility: hidden;
+        transition: transform 0.25s ease, visibility 0.25s ease;
     }
+
+    .info-panel.open {
+        transform: translateY(0);
+        visibility: visible;
+    }
+
+    .mobile-panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border-color);
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
     .floating-card {
         top: 0.75rem;
         left: 0.75rem;
         width: calc(100% - 1.5rem);
         max-height: 45%;
-        padding: 0.9rem 1rem;
+        padding: 0.85rem 1rem;
     }
 }

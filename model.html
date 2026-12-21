@@ -17,9 +17,16 @@
 <body class="viewer-body">
 
     <header class="viewer-header">
-        <a href="index.html" class="btn-back">&larr; Zpět na úvod</a>
+        <a href="index.html" class="btn-back">&larr; Zpět<span class="hide-on-mobile"> na úvod</span></a>
         <div class="viewer-title">Prohlížeč 3D modelu</div>
-        <button id="reset-view-btn" class="btn-reset">&#8634; Restartovat pohled</button>
+        <div class="header-actions">
+            <button id="reset-view-btn" class="btn-reset" type="button">
+                &#8634; <span class="hide-on-mobile">Restartovat pohled</span><span class="show-on-mobile">Reset</span>
+            </button>
+            <button id="toggle-menu-btn" class="btn-menu-toggle" type="button" aria-expanded="false" aria-controls="info-panel">
+                &#9776; Menu
+            </button>
+        </div>
     </header>
 
     <main class="workspace">
@@ -35,8 +42,16 @@
             </div>
         </section>
 
-        <!-- Boční panel s filtrem -->
-        <aside class="info-panel">
+        <!-- Zatmavení za mobilním menu (kliknutím zavře menu) -->
+        <div id="menu-backdrop" class="menu-backdrop"></div>
+
+        <!-- Boční panel s filtrem (na mobilu vysouvací ze spodu) -->
+        <aside id="info-panel" class="info-panel">
+            <div class="mobile-panel-header">
+                <span>Filtry a ovládání</span>
+                <button id="close-menu-btn" class="btn-close-card" type="button" aria-label="Zavřít menu">&times;</button>
+            </div>
+
             <!-- Filtr částí těla -->
             <div class="filter-section">
                 <h3>Zobrazit část těla</h3>
