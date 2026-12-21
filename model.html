@@ -23,10 +23,19 @@
     </header>
 
     <main class="workspace">
-        <!-- Kontejner pro 3D model -->
-        <section id="model-viewport" class="viewport"></section>
+        <!-- Kontejner pro 3D model + létající okénko s popisem -->
+        <section id="model-viewport" class="viewport">
+            <div id="bone-floating-card" class="floating-card hidden">
+                <div class="floating-card-header">
+                    <span id="bone-category" class="badge">Vyberte kost</span>
+                    <button id="close-card-btn" class="btn-close-card" type="button" aria-label="Zavřít popis">&times;</button>
+                </div>
+                <h3 id="bone-title"></h3>
+                <p id="bone-desc"></p>
+            </div>
+        </section>
 
-        <!-- Boční panel s filtrem a popisky -->
+        <!-- Boční panel s filtrem -->
         <aside class="info-panel">
             <!-- Filtr částí těla -->
             <div class="filter-section">
@@ -56,18 +65,9 @@
                 </label>
             </div>
 
-            <div class="panel-header">
-                <h2>Detail vybrané části</h2>
-                <span id="bone-category" class="badge">Vyberte kost</span>
-            </div>
-
-            <div class="panel-content">
-                <div class="detail-item">
-                    <h3 id="bone-title">Žádná kost není vybrána</h3>
-                    <p id="bone-desc">Po kliknutí na model se zde zobrazí název a popis dané kosti.</p>
-                </div>
-
-                <p>Klikněte přímo na libovolnou kost na 3D modelu pro její zvýraznění a zobrazení informací.</p>
+            <div class="controls-hint">
+                <p><strong>Kliknutí:</strong> výběr kosti a zaměření</p>
+                <p><strong>Dvojklik:</strong> zobrazení samotné kosti / návrat zpět</p>
             </div>
         </aside>
     </main>

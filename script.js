@@ -329,6 +329,8 @@ const elPopis = document.getElementById('bone-desc');
 const elPodcastiSekce = document.getElementById('subpart-section');
 const elPodcastiKontejner = document.getElementById('subpart-container');
 const elPrepinacIzolace = document.getElementById('isolate-subparts-toggle');
+const elPlovouciKarta = document.getElementById('bone-floating-card');
+const elZavritKartu = document.getElementById('close-card-btn');
 
 function ziskejKategorii(idKosti) {
     for (const kategorie of aktivniFiltry) {
@@ -344,8 +346,9 @@ function ziskejKategorii(idKosti) {
 
 function resetujDetailText() {
     elKategorie.textContent = "Vyberte kost";
-    elNazev.textContent = "Žádná kost není vybrána";
-    elPopis.textContent = "Po kliknutí na model se zde zobrazí název a popis dané kosti.";
+    elNazev.textContent = "";
+    elPopis.textContent = "";
+    elPlovouciKarta.classList.add('hidden');
 }
 
 function zrusBarvuVyberu() {
@@ -408,6 +411,8 @@ function vyberJednotlivouKost(kliknutaKost, zameritKameru = true, zvyraznitBarvo
         elPopis.textContent =
             `Pro přidání popisku vlož do objektu kostiData v souboru script.js položku pod klíčem "${idKosti}".`;
     }
+
+    elPlovouciKarta.classList.remove('hidden');
 
     if (zameritKameru) {
         zamerKameruNaObjekty([kliknutaKost]);
@@ -480,6 +485,8 @@ function aktualizujZvyrazneniPodcasti() {
         elNazev.textContent = `Vybrané podčásti (${polozky.length})`;
         elPopis.textContent = polozky.map(({ podcast }) => podcast.tlacitko).join(', ') + '.';
     }
+
+    elPlovouciKarta.classList.remove('hidden');
 
     if (!pouzeVybranePodcasti && vybraneKosti.length > 0) {
         zamerKameruNaObjekty(vybraneKosti);
@@ -693,6 +700,19 @@ elPrepinacIzolace.addEventListener('change', () => {
     pouzeVybranePodcasti = elPrepinacIzolace.checked;
     if (aktivniPodcasti.size > 0) {
         aplikujFiltry(true);
+    }
+});
+
+// Zavření plovoucího okénka s popisem
+elZavritKartu.addEventListener('click', () => {
+    if (izolovanaKost) {
+        elPlovouciKarta.classList.add('hidden');
+    } else {
+        const bylaIzolovanaPodcast = pouzeVybranePodcasti && aktivniPodcasti.size > 0;
+        zrusVyber(true);
+        if (bylaIzolovanaPodcast) {
+            aplikujFiltry(false);
+        }
     }
 });
 

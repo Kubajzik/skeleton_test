@@ -373,10 +373,35 @@ body {
     outline-offset: 2px;
 }
 
-/* Detail vybrané kosti */
-.panel-header h2 {
-    font-size: 1.35rem;
-    margin-bottom: 0.5rem;
+/* Létající okénko s detailem vybrané kosti */
+.floating-card {
+    position: absolute;
+    top: 1.25rem;
+    left: 1.25rem;
+    z-index: 10;
+    width: min(330px, calc(100% - 2.5rem));
+    max-height: calc(100% - 2.5rem);
+    overflow-y: auto;
+    background-color: rgba(24, 27, 32, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.15rem 1.25rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    cursor: default;
+}
+
+.floating-card.hidden {
+    display: none;
+}
+
+.floating-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
 }
 
 .badge {
@@ -389,36 +414,74 @@ body {
     border-radius: 4px;
 }
 
-.panel-content p {
+.btn-close-card {
+    appearance: none;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    font-size: 1.4rem;
+    line-height: 1;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.btn-close-card:hover {
+    color: var(--text-main);
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+.floating-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.45rem;
+    color: var(--text-main);
+}
+
+.floating-card p {
+    font-size: 0.92rem;
     color: var(--text-muted);
     margin-bottom: 0;
 }
 
-.detail-item {
+/* Stručná nápověda ovládání v bočním panelu */
+.controls-hint {
+    padding: 0.9rem 1rem;
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: 8px;
-    padding: 1.25rem;
-    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
 }
 
-.detail-item h3 {
-    font-size: 1.05rem;
-    margin-bottom: 0.5rem;
+.controls-hint p + p {
+    margin-top: 0.35rem;
 }
 
-.detail-item p {
-    margin-bottom: 0;
+.controls-hint strong {
+    color: var(--text-main);
 }
 
 /* Responzivita pro menší obrazovky */
 @media (max-width: 850px) {
     .workspace {
         grid-template-columns: 1fr;
-        grid-template-rows: 1fr 340px;
+        grid-template-rows: 1fr 300px;
     }
     .info-panel {
         border-left: none;
         border-top: 1px solid var(--border-color);
+    }
+    .floating-card {
+        top: 0.75rem;
+        left: 0.75rem;
+        width: calc(100% - 1.5rem);
+        max-height: 45%;
+        padding: 0.9rem 1rem;
     }
 }
