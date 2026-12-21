@@ -615,9 +615,14 @@ function prepniIzolaciKosti(kost) {
     ciloveZamereni = null;
 
     if (izolovanaKost) {
-        // Návrat ze zobrazení jedné kosti zpět na předchozí pohled
+        // Návrat ze zobrazení jedné kosti zpět na předchozí pohled a její opětovné zvýraznění
+        const navracenaKost = izolovanaKost;
         izolovanaKost = null;
         aplikujFiltry(!predchoziPohled);
+
+        if (navracenaKost.visible) {
+            vyberJednotlivouKost(navracenaKost, false, true);
+        }
 
         if (predchoziPohled) {
             camera.position.copy(predchoziPohled.pozice);
@@ -930,6 +935,27 @@ let posledniDotykCas = 0;
 let posledniDotykX = 0;
 let posledniDotykY = 0;
 let posledniDotykKost = null;
+let casovacOdznaceni = null;
+
+function zrusCasovacOdznaceni() {
+    if (casovacOdznaceni) {
+        clearTimeout(casovacOdznaceni);
+        casovacOdznaceni = null;
+    }
+}
+
+function odznacJednotlivouKost(kost) {
+    casovacOdznaceni = null;
+    if (izolovanaKost || vybraneKosti.length !== 1 || vybraneKosti[0] !== kost) return;
+
+    ciloveZamereni = null;
+    if (pouzeVybranePodcasti && aktivniPodcasti.size > 0) {
+        zrusBarvuVyberu();
+        resetujDetailText();
+    } else {
+        zrusVyber(true);
+    }
+}
 
 function najdiKostPodKurzorem(clientX, clientY) {
     if (viditelneMeshe.length === 0) return null;
@@ -976,6 +1002,7 @@ renderer.domElement.addEventListener('pointerup', (e) => {
             Math.hypot(e.clientX - posledniDotykX, e.clientY - posledniDotykY) <= 30;
 
         if (jeDvojklepnuti && (izolovanaKost || (kliknutaKost && kliknutaKost === posledniDotykKost))) {
+            zrusCasovacOdznaceni();
             posledniDotykCas = 0;
             posledniDotykKost = null;
             prepniIzolaciKosti(kliknutaKost);
@@ -989,13 +1016,25 @@ renderer.domElement.addEventListener('pointerup', (e) => {
     }
 
     if (kliknutaKost) {
-        vyberJednotlivouKost(kliknutaKost, !izolovanaKost, !izolovanaKost);
+        const jeJizVybrana =
+            !izolovanaKost &&
+            vybraneKosti.length === 1 &&
+            vybraneKosti[0] === kliknutaKost;
+
+        if (jeJizVybrana) {
+            zrusCasovacOdznaceni();
+            casovacOdznaceni = setTimeout(() => odznacJednotlivouKost(kliknutaKost), 260);
+        } else {
+            zrusCasovacOdznaceni();
+            vyberJednotlivouKost(kliknutaKost, !izolovanaKost, !izolovanaKost);
+        }
     }
 });
 
 // Nativní dvojklik myší / na touchpadu
 renderer.domElement.addEventListener('dblclick', (e) => {
     e.preventDefault();
+    zrusCasovacOdznaceni();
 
     // Pokud už je kost izolovaná, stačí dvojkliknout kamkoli pro návrat zpět
     if (izolovanaKost) {
