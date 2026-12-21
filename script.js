@@ -317,6 +317,8 @@ let vybraneKosti = [];              // Aktuálně modře zvýrazněné meshe
 let izolovanaKost = null;           // Kost izolovaná dvojklikem
 let predchoziPohled = null;         // Uložený pohled kamery před izolací
 let posledniPrepnutiIzolace = 0;    // Pojistka proti dvojímu spuštění na dotyku
+let ciloveZamereni = null;          // Bod, na který se má plynule přesunout střed přibližování
+const pomocnyPosun = new THREE.Vector3();
 let nactenyModel = null;
 let vsechnyMeshe = [];
 let viditelneMeshe = [];
@@ -366,7 +368,20 @@ function zrusVyber(resetovatText = true) {
     }
 }
 
-function vyberJednotlivouKost(kliknutaKost) {
+function zamerKameruNaObjekty(objekty) {
+    const box = new THREE.Box3();
+    objekty.forEach((obj) => {
+        if (obj && obj.visible) {
+            box.expandByObject(obj);
+        }
+    });
+
+    if (!box.isEmpty()) {
+        ciloveZamereni = box.getCenter(new THREE.Vector3());
+    }
+}
+
+function vyberJednotlivouKost(kliknutaKost, zameritKameru = true) {
     if (pouzeVybranePodcasti && aktivniPodcasti.size > 0) {
         // Při izolovaných podčástech zachováme izolaci a zvýrazníme jen konkrétní kliknutou kost
         zrusBarvuVyberu();
@@ -391,12 +406,17 @@ function vyberJednotlivouKost(kliknutaKost) {
         elPopis.textContent =
             `Pro přidání popisku vlož do objektu kostiData v souboru script.js položku pod klíčem "${idKosti}".`;
     }
+
+    if (zameritKameru) {
+        zamerKameruNaObjekty([kliknutaKost]);
+    }
 }
 
 function prepniIzolaciKosti(kost) {
     const nyni = performance.now();
     if (nyni - posledniPrepnutiIzolace < 250) return;
     posledniPrepnutiIzolace = nyni;
+    ciloveZamereni = null;
 
     if (izolovanaKost) {
         // Návrat ze zobrazení jedné kosti zpět na předchozí pohled
@@ -420,7 +440,7 @@ function prepniIzolaciKosti(kost) {
         cil: controls.target.clone()
     };
     izolovanaKost = kost;
-    vyberJednotlivouKost(kost);
+    vyberJednotlivouKost(kost, false);
     aplikujFiltry(true);
 }
 
@@ -457,6 +477,10 @@ function aktualizujZvyrazneniPodcasti() {
         elKategorie.textContent = Array.from(kategorieVyberu).join(', ');
         elNazev.textContent = `Vybrané podčásti (${polozky.length})`;
         elPopis.textContent = polozky.map(({ podcast }) => podcast.tlacitko).join(', ') + '.';
+    }
+
+    if (!pouzeVybranePodcasti && vybraneKosti.length > 0) {
+        zamerKameruNaObjekty(vybraneKosti);
     }
 }
 
@@ -609,6 +633,7 @@ function aplikujFiltry(vycentrovatKameru = true) {
     }
 
     if (vycentrovatKameru && !box.isEmpty()) {
+        ciloveZamereni = null;
         const stred = box.getCenter(new THREE.Vector3());
         const velikost = box.getSize(new THREE.Vector3());
         const maxRozmer = Math.max(velikost.x, velikost.y, velikost.z);
@@ -673,6 +698,7 @@ elPrepinacIzolace.addEventListener('change', () => {
 const tlacitkoReset = document.getElementById('reset-view-btn');
 
 tlacitkoReset.addEventListener('click', () => {
+    ciloveZamereni = null;
     if (izolovanaKost || aktivniFiltry.size > 0) {
         aplikujFiltry(true);
     } else {
@@ -707,7 +733,11 @@ function najdiKostPodKurzorem(clientX, clientY) {
 }
 
 renderer.domElement.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    // Při ručním posunu (pravé tlačítko nebo Shift/Ctrl) přerušíme plynulé zaměřování
+    if (e.pointerType === 'mouse' && (e.button !== 0 || e.shiftKey || e.ctrlKey)) {
+        ciloveZamereni = null;
+        return;
+    }
     startX = e.clientX;
     startY = e.clientY;
 });
@@ -784,6 +814,21 @@ window.addEventListener('resize', () => {
 
 function animate() {
     requestAnimationFrame(animate);
+
+    if (ciloveZamereni) {
+        pomocnyPosun.subVectors(ciloveZamereni, controls.target);
+
+        if (pomocnyPosun.lengthSq() < 0.01) {
+            controls.target.add(pomocnyPosun);
+            camera.position.add(pomocnyPosun);
+            ciloveZamereni = null;
+        } else {
+            pomocnyPosun.multiplyScalar(0.15);
+            controls.target.add(pomocnyPosun);
+            camera.position.add(pomocnyPosun);
+        }
+    }
+
     controls.update();
     renderer.render(scene, camera);
 }
